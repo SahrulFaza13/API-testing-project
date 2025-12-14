@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package catalog;
+
+message Product {
+  int64 id = 1;
+  int64 category_id = 2;
+  string name = 3;
+  string sku = 4;
+  double price = 5;
+  int32 stock = 6;
+  string description = 7;
+}
+
+message ListProductsRequest {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+message ListProductsResponse {
+  repeated Product products = 1;
+}
+
+message GetProductRequest {
+  int64 id = 1;
+}
+
+service ProductService {
+  rpc ListProducts (ListProductsRequest) returns (ListProductsResponse);
+  rpc GetProduct (GetProductRequest) returns (Product);
+}

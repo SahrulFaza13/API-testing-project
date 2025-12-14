@@ -1,0 +1,14 @@
+type Product {
+  id: ID!
+  name: String!
+  sku: String!
+  price: Float!
+  stock: Int!
+  category_id: Int!
+  description: String
+}
+
+type Query {
+  products(page: Int = 1, limit: Int = 50): [Product!]!
+  product(id: ID!): Product
+}
